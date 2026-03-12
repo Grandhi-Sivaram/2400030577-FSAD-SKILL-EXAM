@@ -1,0 +1,124 @@
+// Package
+package com.klef.fsad.exam;
+
+/* =======================
+   Entity Class
+   ======================= */
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import java.util.Date;
+
+@Entity
+class SupplierOrder
+{
+    @Id
+    private int supplierOrderId;
+    private String name;
+    private Date date;
+    private String status;
+    private double amount;
+
+    public int getSupplierOrderId() {
+        return supplierOrderId;
+    }
+
+    public void setSupplierOrderId(int supplierOrderId) {
+        this.supplierOrderId = supplierOrderId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Date getDate() {
+        return date;
+    }
+
+    public void setDate(Date date) {
+        this.date = date;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public double getAmount() {
+        return amount;
+    }
+
+    public void setAmount(double amount) {
+        this.amount = amount;
+    }
+}
+
+/* =======================
+   Repository
+   ======================= */
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+interface SupplierOrderRepository extends JpaRepository<SupplierOrder, Integer>
+{
+
+}
+
+/* =======================
+   Service
+   ======================= */
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+class SupplierOrderService
+{
+    @Autowired
+    private SupplierOrderRepository repo;
+
+    public SupplierOrder addOrder(SupplierOrder order)
+    {
+        return repo.save(order);
+    }
+
+    public List<SupplierOrder> getAllOrders()
+    {
+        return repo.findAll();
+    }
+}
+
+/* =======================
+   Controller
+   ======================= */
+
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+@RestController
+@RequestMapping("/supplierorder")
+class SupplierOrderController
+{
+    @Autowired
+    private SupplierOrderService service;
+
+    @PostMapping("/add")
+    public SupplierOrder addOrder(@RequestBody SupplierOrder order)
+    {
+        return service.addOrder(order);
+    }
+
+    @GetMapping("/viewall")
+    public List<SupplierOrder> viewAllOrders()
+    {
+        return service.getAllOrders();
+    }
+}
